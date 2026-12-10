@@ -1,0 +1,467 @@
+{
+  "name": "solo-0190-renyi-fence",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "apply",
+      "path": "renyifence/apply.py",
+      "responsibility": "Apply a stage without mutating any existing snapshot.",
+      "entries": [
+        "apply"
+      ]
+    },
+    {
+      "id": "bisect_scale",
+      "path": "renyifence/bisect_scale.py",
+      "responsibility": "Find an accepting upper bracket for a decreasing cost function.",
+      "entries": [
+        "search"
+      ]
+    },
+    {
+      "id": "calibrate",
+      "path": "renyifence/calibrate.py",
+      "responsibility": "Find a sufficient common Gaussian noise level for a repeated stage.",
+      "entries": [
+        "calibrate"
+      ]
+    },
+    {
+      "id": "calibration",
+      "path": "renyifence/calibration.py",
+      "responsibility": "Result of a monotone budget search.",
+      "entries": [
+        "Calibration"
+      ]
+    },
+    {
+      "id": "common_order",
+      "path": "renyifence/common_order.py",
+      "responsibility": "Calculate the stricter single-order population comparison.",
+      "entries": [
+        "common_order"
+      ]
+    },
+    {
+      "id": "consistency",
+      "path": "renyifence/consistency.py",
+      "responsibility": "Rebuild and compare a snapshot against its event record.",
+      "entries": [
+        "consistent"
+      ]
+    },
+    {
+      "id": "contributions",
+      "path": "renyifence/contributions.py",
+      "responsibility": "Explain one published order using additive stage contributions.",
+      "entries": [
+        "contributions"
+      ]
+    },
+    {
+      "id": "curve",
+      "path": "renyifence/curve.py",
+      "responsibility": "Immutable privacy costs on one order grid.",
+      "entries": [
+        "Curve"
+      ]
+    },
+    {
+      "id": "delta",
+      "path": "renyifence/delta.py",
+      "responsibility": "Normalize the additive privacy slack.",
+      "entries": [
+        "penalty"
+      ]
+    },
+    {
+      "id": "envelope",
+      "path": "renyifence/envelope.py",
+      "responsibility": "Pointwise conservative bound over disjoint participant classes.",
+      "entries": [
+        "envelope"
+      ]
+    },
+    {
+      "id": "epsilon",
+      "path": "renyifence/epsilon.py",
+      "responsibility": "Select the smallest RDP conversion bound on the supplied grid.",
+      "entries": [
+        "Bound",
+        "bound"
+      ]
+    },
+    {
+      "id": "event",
+      "path": "renyifence/event.py",
+      "responsibility": "One immutable mechanism execution declaration.",
+      "entries": [
+        "Event"
+      ]
+    },
+    {
+      "id": "gaussian",
+      "path": "renyifence/gaussian.py",
+      "responsibility": "Rényi divergence for a Gaussian mechanism with known sensitivity.",
+      "entries": [
+        "gaussian"
+      ]
+    },
+    {
+      "id": "limit",
+      "path": "renyifence/limit.py",
+      "responsibility": "The release limit shared by a batch of proposals.",
+      "entries": [
+        "Limit"
+      ]
+    },
+    {
+      "id": "logsum",
+      "path": "renyifence/logsum.py",
+      "responsibility": "Stable aggregation of a pair of log likelihood terms.",
+      "entries": [
+        "log_add"
+      ]
+    },
+    {
+      "id": "match_grid",
+      "path": "renyifence/match_grid.py",
+      "responsibility": "Check comparability before any elementwise combination.",
+      "entries": [
+        "require_grid"
+      ]
+    },
+    {
+      "id": "orders",
+      "path": "renyifence/orders.py",
+      "responsibility": "Finite Rényi order grids used for discrete minimization.",
+      "entries": [
+        "orders"
+      ]
+    },
+    {
+      "id": "population",
+      "path": "renyifence/population.py",
+      "responsibility": "Resolve the total curve experienced by each participant class.",
+      "entries": [
+        "population"
+      ]
+    },
+    {
+      "id": "propose",
+      "path": "renyifence/propose.py",
+      "responsibility": "Check a batch atomically against the release budget.",
+      "entries": [
+        "propose"
+      ]
+    },
+    {
+      "id": "receipt",
+      "path": "renyifence/receipt.py",
+      "responsibility": "Decision and projected bound for a submitted batch.",
+      "entries": [
+        "Receipt"
+      ]
+    },
+    {
+      "id": "repeat",
+      "path": "renyifence/repeat.py",
+      "responsibility": "Compose repeated uses of the same mechanism.",
+      "entries": [
+        "repeat"
+      ]
+    },
+    {
+      "id": "replay",
+      "path": "renyifence/replay.py",
+      "responsibility": "Replay declared stages using the same immutable event transition.",
+      "entries": [
+        "append_all",
+        "replay"
+      ]
+    },
+    {
+      "id": "report",
+      "path": "renyifence/report.py",
+      "responsibility": "Report a uniform epsilon via class-specific order minimization.",
+      "entries": [
+        "Report",
+        "report"
+      ]
+    },
+    {
+      "id": "residual",
+      "path": "renyifence/residual.py",
+      "responsibility": "Compute available headroom in the published budget units.",
+      "entries": [
+        "headroom"
+      ]
+    },
+    {
+      "id": "response",
+      "path": "renyifence/response.py",
+      "responsibility": "Rényi divergence for symmetric binary randomized response.",
+      "entries": [
+        "randomized_response"
+      ]
+    },
+    {
+      "id": "scales",
+      "path": "renyifence/scales.py",
+      "responsibility": "Validation for mechanism scales and budgets.",
+      "entries": [
+        "positive",
+        "nonnegative"
+      ]
+    },
+    {
+      "id": "sequential",
+      "path": "renyifence/sequential.py",
+      "responsibility": "Compose privacy curves for mechanisms affecting the same participant.",
+      "entries": [
+        "add"
+      ]
+    },
+    {
+      "id": "start",
+      "path": "renyifence/start.py",
+      "responsibility": "Create an empty accountant.",
+      "entries": [
+        "start"
+      ]
+    },
+    {
+      "id": "state",
+      "path": "renyifence/state.py",
+      "responsibility": "Committed privacy accounting state.",
+      "entries": [
+        "State"
+      ]
+    },
+    {
+      "id": "times",
+      "path": "renyifence/times.py",
+      "responsibility": "Integer multiplicity validation.",
+      "entries": [
+        "count"
+      ]
+    },
+    {
+      "id": "zero",
+      "path": "renyifence/zero.py",
+      "responsibility": "Construct the identity for sequential composition.",
+      "entries": [
+        "zero"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "curve",
+      "name": "单步隐私界与敏感度；重数、零成本和不兼容阶数",
+      "entry": "renyifence.demo:curve",
+      "success": "单步隐私界与敏感度；重数、零成本和不兼容阶数",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m renyifence.demo curve",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "apply",
+        "curve",
+        "event",
+        "gaussian",
+        "match_grid",
+        "orders",
+        "repeat",
+        "replay",
+        "scales",
+        "sequential",
+        "start",
+        "state",
+        "times",
+        "zero"
+      ]
+    },
+    {
+      "id": "ledger",
+      "name": "组内累加、组间取最坏并签发回执",
+      "entry": "renyifence.demo:ledger",
+      "success": "组内累加、组间取最坏并签发回执",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m renyifence.demo ledger",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "apply",
+        "curve",
+        "delta",
+        "epsilon",
+        "event",
+        "gaussian",
+        "match_grid",
+        "orders",
+        "population",
+        "repeat",
+        "replay",
+        "report",
+        "scales",
+        "sequential",
+        "start",
+        "state",
+        "times",
+        "zero"
+      ]
+    },
+    {
+      "id": "budget",
+      "name": "在目标 ε 下事务式接受或拒绝候选",
+      "entry": "renyifence.demo:budget",
+      "success": "在目标 ε 下事务式接受或拒绝候选",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m renyifence.demo budget",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "apply",
+        "curve",
+        "delta",
+        "epsilon",
+        "event",
+        "gaussian",
+        "limit",
+        "match_grid",
+        "orders",
+        "population",
+        "propose",
+        "receipt",
+        "repeat",
+        "replay",
+        "report",
+        "residual",
+        "scales",
+        "sequential",
+        "start",
+        "state",
+        "times",
+        "zero"
+      ]
+    },
+    {
+      "id": "calibrate",
+      "name": "反求重复 Gaussian 查询达到门槛的噪声",
+      "entry": "renyifence.demo:calibrate",
+      "success": "反求重复 Gaussian 查询达到门槛的噪声",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m renyifence.demo calibrate",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "apply",
+        "bisect_scale",
+        "calibrate",
+        "calibration",
+        "curve",
+        "delta",
+        "epsilon",
+        "event",
+        "gaussian",
+        "limit",
+        "match_grid",
+        "orders",
+        "population",
+        "propose",
+        "receipt",
+        "repeat",
+        "replay",
+        "report",
+        "scales",
+        "sequential",
+        "start",
+        "state",
+        "times",
+        "zero"
+      ]
+    },
+    {
+      "id": "review",
+      "name": "估计可公开的最坏分组并对照回放",
+      "entry": "renyifence.demo:review",
+      "success": "估计可公开的最坏分组并对照回放",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m renyifence.demo review",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "apply",
+        "common_order",
+        "consistency",
+        "contributions",
+        "curve",
+        "delta",
+        "envelope",
+        "epsilon",
+        "event",
+        "match_grid",
+        "orders",
+        "population",
+        "repeat",
+        "replay",
+        "report",
+        "sequential",
+        "start",
+        "state",
+        "times",
+        "zero"
+      ]
+    },
+    {
+      "id": "privacy",
+      "name": "随机响应、无事件预算及 δ 误差边界",
+      "entry": "renyifence.demo:privacy",
+      "success": "随机响应、无事件预算及 δ 误差边界",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m renyifence.demo privacy",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "curve",
+        "delta",
+        "epsilon",
+        "event",
+        "logsum",
+        "match_grid",
+        "orders",
+        "population",
+        "report",
+        "response",
+        "sequential",
+        "start",
+        "state",
+        "times",
+        "zero"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "单步隐私界与敏感度；重数、零成本和不兼容阶数",
+      "组内累加、组间取最坏并签发回执",
+      "在目标 ε 下事务式接受或拒绝候选",
+      "反求重复 Gaussian 查询达到门槛的噪声",
+      "估计可公开的最坏分组并对照回放",
+      "随机响应、无事件预算及 δ 误差边界"
+    ]
+  }
+}

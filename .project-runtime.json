@@ -1,0 +1,36 @@
+{
+  "project_shape": "library",
+  "language": "Python",
+  "runtime": "Python 3.11.2",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q renyifence",
+  "workflow_checks": [
+    {
+      "workflow_id": "curve",
+      "command": "python3 -m renyifence.demo curve"
+    },
+    {
+      "workflow_id": "ledger",
+      "command": "python3 -m renyifence.demo ledger"
+    },
+    {
+      "workflow_id": "budget",
+      "command": "python3 -m renyifence.demo budget"
+    },
+    {
+      "workflow_id": "calibrate",
+      "command": "python3 -m renyifence.demo calibrate"
+    },
+    {
+      "workflow_id": "review",
+      "command": "python3 -m renyifence.demo review"
+    },
+    {
+      "workflow_id": "privacy",
+      "command": "python3 -m renyifence.demo privacy"
+    }
+  ]
+}
