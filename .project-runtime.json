@@ -31,6 +31,22 @@
     {
       "workflow_id": "privacy",
       "command": "python3 -m renyifence.demo privacy"
+    },
+    {
+      "workflow_id": "optimize_variants",
+      "command": "python3 -m renyifence.demo optimize_variants"
+    },
+    {
+      "workflow_id": "reject_mandatory_release",
+      "command": "python3 -m renyifence.demo reject_mandatory_release"
+    },
+    {
+      "workflow_id": "cap_release_search",
+      "command": "python3 -m renyifence.demo cap_release_search"
+    },
+    {
+      "workflow_id": "compare_replacements",
+      "command": "python3 -m renyifence.demo compare_replacements"
     }
   ]
 }

@@ -1,3 +1,9 @@
+from .advanced_demo import (
+    optimize_variants,
+    reject_mandatory_release,
+    cap_release_search,
+    compare_replacements,
+)
 from .calibrate import calibrate as fit
 from .common_order import common_order
 from .consistency import consistent
@@ -69,6 +75,11 @@ def privacy():
 
 
 WORKFLOWS = {
+    'optimize_variants': optimize_variants,
+    'reject_mandatory_release': reject_mandatory_release,
+    'cap_release_search': cap_release_search,
+    'compare_replacements': compare_replacements,
+
     'curve': curve,
     'ledger': ledger,
     'budget': budget,

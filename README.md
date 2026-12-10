@@ -33,3 +33,16 @@ assert receipt.accepted
 | `python3 -m renyifence.demo privacy` | 随机响应、无事件预算及 δ 误差边界 |
 
 输入约束及模块索引见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。
+
+## 多阶段 Rényi 发布计划
+
+按重叠人群与 Rényi 阶维护 Pareto 状态，保留阶段级可选变体、强制约束、状态上限、完整近优候选及反事实更换结果。epsilon 使用离散阶网格。
+
+阶级和人群账不可先折叠为单个 ε；状态超限后可复验已有完整策略，最优性仍未知。
+
+| 已验证工作流 | 行为 |
+| --- | --- |
+| `python3 -m renyifence.demo optimize_variants` | 组合预算内的最大效用变体集 |
+| `python3 -m renyifence.demo reject_mandatory_release` | 强制发布阶段的不可行结论 |
+| `python3 -m renyifence.demo cap_release_search` | 状态预算下返回完整候选计划 |
+| `python3 -m renyifence.demo compare_replacements` | 固定其余阶段的反事实账本 |

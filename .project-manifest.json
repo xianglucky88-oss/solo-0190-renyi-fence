@@ -253,6 +253,46 @@
       "entries": [
         "zero"
       ]
+    },
+    {
+      "id": "explain_release",
+      "path": "renyifence/explain_release.py",
+      "responsibility": "重放已选计划并测量单项替换的影响",
+      "entries": [
+        "ReplacementImpact",
+        "replay_selection",
+        "replacement_impacts"
+      ]
+    },
+    {
+      "id": "pareto",
+      "path": "renyifence/pareto.py",
+      "responsibility": "判定同阶段状态支配关系",
+      "entries": [
+        "Candidate",
+        "profile",
+        "dominates",
+        "insert"
+      ]
+    },
+    {
+      "id": "release_choices",
+      "path": "renyifence/release_choices.py",
+      "responsibility": "校验阶段及候选变体标识与收益",
+      "entries": [
+        "Variant",
+        "Stage",
+        "validate_stages"
+      ]
+    },
+    {
+      "id": "select_release",
+      "path": "renyifence/select_release.py",
+      "responsibility": "搜索备选阶段组合并保留完整候选",
+      "entries": [
+        "Selection",
+        "select_release"
+      ]
     }
   ],
   "workflows": [
@@ -279,7 +319,6 @@
         "scales",
         "sequential",
         "start",
-        "state",
         "times",
         "zero"
       ]
@@ -311,7 +350,6 @@
         "scales",
         "sequential",
         "start",
-        "state",
         "times",
         "zero"
       ]
@@ -339,7 +377,6 @@
         "orders",
         "population",
         "propose",
-        "receipt",
         "repeat",
         "replay",
         "report",
@@ -347,7 +384,6 @@
         "scales",
         "sequential",
         "start",
-        "state",
         "times",
         "zero"
       ]
@@ -367,7 +403,6 @@
         "apply",
         "bisect_scale",
         "calibrate",
-        "calibration",
         "curve",
         "delta",
         "epsilon",
@@ -378,14 +413,12 @@
         "orders",
         "population",
         "propose",
-        "receipt",
         "repeat",
         "replay",
         "report",
         "scales",
         "sequential",
         "start",
-        "state",
         "times",
         "zero"
       ]
@@ -419,7 +452,6 @@
         "report",
         "sequential",
         "start",
-        "state",
         "times",
         "zero"
       ]
@@ -439,16 +471,160 @@
         "curve",
         "delta",
         "epsilon",
-        "event",
         "logsum",
-        "match_grid",
         "orders",
         "population",
         "report",
         "response",
+        "start",
+        "zero"
+      ]
+    },
+    {
+      "id": "optimize_variants",
+      "name": "组合预算内的最大效用变体集",
+      "entry": "renyifence.advanced_demo:optimize_variants",
+      "success": "组合预算内的最大效用变体集",
+      "failure": "剪枝需保留相同阶段下多阶与多群体之间的不可比状态",
+      "verification": "python3 -m renyifence.demo optimize_variants",
+      "steps": [
+        "累积成本",
+        "剪枝",
+        "验证完整计划"
+      ],
+      "module_ids": [
+        "apply",
+        "curve",
+        "delta",
+        "epsilon",
+        "event",
+        "explain_release",
+        "gaussian",
+        "limit",
+        "match_grid",
+        "orders",
+        "pareto",
+        "population",
+        "propose",
+        "release_choices",
+        "repeat",
+        "replay",
+        "report",
+        "scales",
+        "select_release",
         "sequential",
         "start",
-        "state",
+        "times",
+        "zero"
+      ]
+    },
+    {
+      "id": "reject_mandatory_release",
+      "name": "强制发布阶段的不可行结论",
+      "entry": "renyifence.advanced_demo:reject_mandatory_release",
+      "success": "强制发布阶段的不可行结论",
+      "failure": "允许运行器跳过阶段会误报可发布",
+      "verification": "python3 -m renyifence.demo reject_mandatory_release",
+      "steps": [
+        "装载强制项",
+        "扩展成本",
+        "确认不可行"
+      ],
+      "module_ids": [
+        "apply",
+        "curve",
+        "delta",
+        "epsilon",
+        "event",
+        "gaussian",
+        "limit",
+        "match_grid",
+        "orders",
+        "pareto",
+        "population",
+        "release_choices",
+        "repeat",
+        "report",
+        "scales",
+        "select_release",
+        "sequential",
+        "start",
+        "times",
+        "zero"
+      ]
+    },
+    {
+      "id": "cap_release_search",
+      "name": "状态预算下返回完整候选计划",
+      "entry": "renyifence.advanced_demo:cap_release_search",
+      "success": "状态预算下返回完整候选计划",
+      "failure": "未完成路径的局部收益无法作为发布方案",
+      "verification": "python3 -m renyifence.demo cap_release_search",
+      "steps": [
+        "维护前沿",
+        "达到预算",
+        "复核候选"
+      ],
+      "module_ids": [
+        "apply",
+        "curve",
+        "delta",
+        "epsilon",
+        "event",
+        "explain_release",
+        "gaussian",
+        "limit",
+        "match_grid",
+        "orders",
+        "pareto",
+        "population",
+        "propose",
+        "release_choices",
+        "repeat",
+        "replay",
+        "report",
+        "scales",
+        "select_release",
+        "sequential",
+        "start",
+        "times",
+        "zero"
+      ]
+    },
+    {
+      "id": "compare_replacements",
+      "name": "固定其余阶段的反事实账本",
+      "entry": "renyifence.advanced_demo:compare_replacements",
+      "success": "固定其余阶段的反事实账本",
+      "failure": "替换可同时改变最紧人群和最优阶数",
+      "verification": "python3 -m renyifence.demo compare_replacements",
+      "steps": [
+        "重放基准",
+        "替换变体",
+        "重算预算"
+      ],
+      "module_ids": [
+        "apply",
+        "curve",
+        "delta",
+        "epsilon",
+        "event",
+        "explain_release",
+        "gaussian",
+        "limit",
+        "match_grid",
+        "orders",
+        "pareto",
+        "population",
+        "propose",
+        "release_choices",
+        "repeat",
+        "replay",
+        "report",
+        "scales",
+        "select_release",
+        "sequential",
+        "start",
         "times",
         "zero"
       ]
@@ -461,7 +637,11 @@
       "在目标 ε 下事务式接受或拒绝候选",
       "反求重复 Gaussian 查询达到门槛的噪声",
       "估计可公开的最坏分组并对照回放",
-      "随机响应、无事件预算及 δ 误差边界"
+      "随机响应、无事件预算及 δ 误差边界",
+      "组合预算内的最大效用变体集",
+      "强制发布阶段的不可行结论",
+      "状态预算下返回完整候选计划",
+      "固定其余阶段的反事实账本"
     ]
   }
 }
